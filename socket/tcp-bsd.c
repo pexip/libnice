@@ -354,10 +354,10 @@ socket_send_more (
         add_to_be_sent (sock, tbs->buf, tbs->length, TRUE);
         g_free (tbs->buf);
         g_slice_free (struct to_be_sent, tbs);
-        g_error_free (gerr);
+        g_clear_error (&gerr);
         break;
       }
-      g_error_free (gerr);
+      g_clear_error (&gerr);
     } else if (ret < (int) tbs->length) {
       add_to_be_sent (sock, tbs->buf + ret, tbs->length - ret, TRUE);
       g_free (tbs->buf);
